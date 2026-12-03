@@ -1,27 +1,39 @@
-# news-image-20261203
+# News Front Page 3 December — THE DAILY GLOBE
 
-[![make.fun · news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![rank](https://make.fun/badge/news-image-20261203/dedi9574/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
-[![reward](https://make.fun/badge/news-image-20261203/dedi9574/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261203)
+A one-page newspaper front page for Thursday 3 December 2026, rendered as a
+deterministic 1024x1024 PNG. Built for the make.fun news-image-20261203
+bounty.
 
-News front page summing up 3 December 2026 in one image — make.fun bounty entry
+## How it works
 
-## Stories
+Run `python3 main.py`. It writes `entry.png` in the same directory.
 
-- **Lead — Hormuz:** a tanker explodes after hitting a sea mine while leaving the Strait of Hormuz; Brent crude jumps to $92.11 as shipping slows to a trickle.
-- **Ukraine:** Russian strikes kill at least 25 across Ukraine; a Kyiv shopping centre is hit, four die, the German embassy is damaged, and Berlin summons Moscow's envoy.
-- **Israel:** PM-elect Gadi Eisenkot's coalition bid is back on track as allied lawmakers break with their leader's refusal to rely on Arab factions.
-- **Washington:** the Senate unanimously passes the Epstein Files Transparency Act II, a day after the House passed it 419–4; the bill goes to President Trump.
-- **Nepal:** nearly 4,000 people missing since August's floods are declared dead, lifting the toll to 5,366.
-- **Tech:** Nvidia chief Jensen Huang testifies before the Senate Banking Committee on how advanced AI chips reached China.
-- **Riyadh:** debris from an intercepted Houthi missile strikes an office tower in Riyadh, injuring four people.
-- **Also today:** migrant boat sinks off Mauritania, 100+ feared dead; Nobel Peace Prize chair ousted; Canada export system offline after AI cyberattack; Bad Bunny tops Spotify Wrapped a fifth time.
-- **Markets:** Brent $92.11, WTI $86.60, Bitcoin at a two-year low.
+Everything is drawn in code with Pillow (stdlib + PIL only, no external
+assets, no network):
 
-`main.py` draws the page from scratch with a hand-written 5x7 bitmap font, Python 3.13 standard library only, and writes a deterministic 1024×1024 PNG to `$MAKEFUN_OUTPUT_DIR/entry.png`.
+- A hand-made 5x7 bitmap font (A–Z, 0–9 and punctuation), rendered at
+  several scales for the masthead, headlines and body text.
+- A small word-wrap helper that lays out each story inside its column.
+- The lead photo — a tanker burning in the Strait of Hormuz, with smoke,
+  sun, waves and sea mines — is drawn from plain shapes.
 
-## Run it
+The output is fully deterministic: running the script twice produces a
+byte-identical PNG.
 
-```sh
-MAKEFUN_OUTPUT_DIR=out python3 main.py
-```
+## What's on the page
+
+- **Lead:** Tanker hits a mine off Hormuz; Brent crude jumps to $92.11.
+- **Ukraine:** Strikes kill 25 across Ukraine; Kyiv shopping centre hit,
+  German embassy damaged, Berlin summons Moscow's envoy.
+- **Israel:** Eisenkot bid back on track.
+- **Washington:** Senate passes Epstein Files Act.
+- **Nepal:** Flood toll nearly doubles to 5,366.
+- **Tech:** NVIDIA chief faces Senate.
+- **Riyadh:** Missile debris hits Riyadh tower.
+- **Also today:** Migrant boat sinks off Mauritania, Nobel chair ousted,
+  Canada export system offline, Bad Bunny tops Spotify Wrapped.
+- **Markets:** Brent $92.11 — WTI $86.60 — Bitcoin 2-year low.
+
+## License
+
+MIT — see LICENSE.
