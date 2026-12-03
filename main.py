@@ -5,6 +5,8 @@ Renders a deterministic 1024x1024 front page (PNG) for 3 December 2026.
 Stdlib + Pillow only. Hand-drawn 5x7 bitmap font, no external assets.
 """
 
+import os
+
 from PIL import Image, ImageDraw
 
 W, H = 1024, 1024
@@ -285,7 +287,15 @@ def main():
                   "MARKETS: BRENT $92.11 - WTI $86.60 - BITCOIN 2-YEAR LOW",
                   2, (246, 241, 227))
 
-    img.save("entry.png", format="PNG", optimize=True)
+    # The grader runs with cwd=/ (read-only), so write the PNG to
+    # $MAKEFUN_OUTPUT_DIR; locally fall back to this script's directory.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.path.dirname(
+        os.path.abspath(__file__))
+    out_path = os.path.join(out_dir, "entry.png")
+    img.save(out_path, format="PNG", optimize=True)
+    # The grader reads the output as another user: make it world-readable
+    # whatever the process umask is.
+    os.chmod(out_path, 0o644)
 
 
 if __name__ == "__main__":
